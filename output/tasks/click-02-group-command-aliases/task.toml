@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[metadata]
+task_id = "click-02-group-command-aliases"
+title = "Support command aliases on groups"
+task_type = "feature-development"
+category = "command-dispatch"
+difficulty = "medium"
+tags = ["feature", "python", "click", "command-dispatch"]
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click.git"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+generated_by = "click-task-factory"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
