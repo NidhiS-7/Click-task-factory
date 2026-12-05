@@ -1,0 +1,21 @@
+{
+  "reward": 0.8571428571428571,
+  "fail_to_pass": {
+    "passed": 42,
+    "total": 49,
+    "failing": [
+      "tests/test_feature_bytesize.py::test_option_integration",
+      "tests/test_feature_bytesize.py::test_valid_sizes[0.1KB-100]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1.0KB-1000]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1.5KB-1500]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1KB-1000]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1Kb-1000]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1kb-1000]"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

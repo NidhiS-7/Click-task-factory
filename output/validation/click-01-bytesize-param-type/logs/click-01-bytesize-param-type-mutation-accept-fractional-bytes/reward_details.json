@@ -1,0 +1,18 @@
+{
+  "reward": 0.9183673469387755,
+  "fail_to_pass": {
+    "passed": 45,
+    "total": 49,
+    "failing": [
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[0.0001KiB]",
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[0.5B]",
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[1.0001KB]",
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[1.5B]"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

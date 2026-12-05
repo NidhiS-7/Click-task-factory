@@ -1,0 +1,15 @@
+{
+  "reward": 0.9795918367346939,
+  "fail_to_pass": {
+    "passed": 48,
+    "total": 49,
+    "failing": [
+      "tests/test_feature_bytesize.py::test_negative_int_rejected"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

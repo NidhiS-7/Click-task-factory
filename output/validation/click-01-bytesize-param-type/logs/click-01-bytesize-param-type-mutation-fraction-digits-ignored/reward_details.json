@@ -1,0 +1,22 @@
+{
+  "reward": 0.8367346938775511,
+  "fail_to_pass": {
+    "passed": 41,
+    "total": 49,
+    "failing": [
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[0.0001KiB]",
+      "tests/test_feature_bytesize.py::test_fractional_bytes_rejected[0.5B]",
+      "tests/test_feature_bytesize.py::test_option_integration",
+      "tests/test_feature_bytesize.py::test_valid_sizes[0.001TB-1000000000]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[0.1KB-100]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1.0KB-1000]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1.5KB-1500]",
+      "tests/test_feature_bytesize.py::test_valid_sizes[1.5KiB-1536]"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}
