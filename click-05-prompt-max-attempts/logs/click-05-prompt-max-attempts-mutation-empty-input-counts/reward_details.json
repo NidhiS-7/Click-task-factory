@@ -1,0 +1,15 @@
+{
+  "reward": 0.9375,
+  "fail_to_pass": {
+    "passed": 15,
+    "total": 16,
+    "failing": [
+      "tests/test_feature_prompt_max_attempts.py::test_empty_answers_do_not_count"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2411,
+    "total": 2411,
+    "regressions": []
+  }
+}

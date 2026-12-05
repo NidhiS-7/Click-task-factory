@@ -1,0 +1,99 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..fb98ae8 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+@@ -11,6 +12,74 @@ from .parser import _split_opt
+ FORCED_WIDTH: int | None = None
+ 
+ 
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    *,
++    align: str | cabc.Sequence[str] = "left",
++    padding: int = 2,
++) -> str:
++    """Format rows as a plain text table with aligned columns.
++
++    :param rows: An iterable of rows, each a sequence of cells. Cells are
++        converted with :func:`str`, ``None`` becomes an empty string.
++    :param headers: Optional header cells. A rule line is added below them.
++    :param align: ``"left"``, ``"right"`` or ``"center"`` for all columns, or one
++        value per column.
++    :param padding: Number of spaces between columns.
++    :return: The table as a string without a trailing newline.
++    """
++    if padding < 0:
++        raise ValueError("padding must not be negative.")
++
++    def cell_text(cell: t.Any) -> str:
++        return "" if cell is None else str(cell)
++
++    body = [[cell_text(c) for c in row] for row in rows]
++    head = None if headers is None else [cell_text(c) for c in headers]
++    all_rows = ([head] if head is not None else []) + body
++    ncols = max((len(r) for r in all_rows), default=0)
++
++    if ncols == 0:
++        return ""
++
++    aligns = [align] * ncols if isinstance(align, str) else list(align)
++
++    if len(aligns) != ncols:
++        raise ValueError(f"Expected {ncols} alignment values, got {len(aligns)}.")
++
++    for a in aligns:
++        if a not in ("left", "right", "center"):
++            raise ValueError(f"Unknown alignment {a!r}.")
++
++    all_rows = [r + [""] * (ncols - len(r)) for r in all_rows]
++    widths = [max(term_len(r[i]) for r in all_rows) for i in range(ncols)]
++    gap = " " * padding
++
++    def render(row: list[str]) -> str:
++        cells = []
++
++        for cell, width, how in zip(row, widths, aligns, strict=True):
++            pad = width - term_len(cell)
++
++            if how == "left":
++                cells.append(cell + " " * pad)
++            elif how == "right":
++                cells.append(" " * pad + cell)
++            else:
++                left = pad // 2
++                cells.append(" " * left + cell + " " * (pad - left))
++
++        return gap.join(cells).rstrip()
++
++    lines = [render(r) for r in all_rows]
++
++    if head is not None:
++        lines.insert(1, gap.join("-" * w for w in widths).rstrip())
++
++    return "\n".join(lines)
++
++
+ def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+     widths: dict[int, int] = {}
+ 

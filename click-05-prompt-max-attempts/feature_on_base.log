@@ -1,0 +1,189 @@
+.FFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_valid_before_limit_returns ________________________
+
+    def test_valid_before_limit_returns():
+        result = run("x\ny\n7\n", type=int, max_attempts=3)
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:24: AssertionError
+______________________ test_valid_on_last_attempt_returns ______________________
+
+    def test_valid_on_last_attempt_returns():
+        result = run("x\ny\n7\n", type=int, max_attempts=3)
+>       assert "RESULT=7" in result.output
+E       assert 'RESULT=7' in ''
+E        +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_feature_prompt_max_attempts.py:30: AssertionError
+________________________ test_abort_after_max_failures _________________________
+
+    def test_abort_after_max_failures():
+        result = run("x\ny\nz\n9\n", type=int, max_attempts=3)
+        assert result.exit_code == 1
+>       assert "Aborted!" in result.output
+E       assert 'Aborted!' in ''
+E        +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_feature_prompt_max_attempts.py:38: AssertionError
+____________________ test_does_not_prompt_again_after_abort ____________________
+
+    def test_does_not_prompt_again_after_abort():
+        result = run("x\ny\n", type=int, max_attempts=2)
+        assert result.exit_code == 1
+        # exactly two prompts were shown
+>       assert result.output.count("Value: ") == 2
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0xb3c3f0>('Value: ')
+E        +    where <built-in method count of str object at 0xb3c3f0> = ''.count
+E        +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_feature_prompt_max_attempts.py:47: AssertionError
+____________________________ test_max_attempts_one _____________________________
+
+    def test_max_attempts_one():
+>       assert aborted(run("x\n5\n", type=int, max_attempts=1))
+E       assert False
+E        +  where False = aborted(<Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>)
+E        +    where <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")> = run('x\n5\n', type=int, max_attempts=1)
+
+tests/test_feature_prompt_max_attempts.py:55: AssertionError
+_______________ test_invalid_max_attempts_raises_immediately[0] ________________
+
+bad = 0
+
+    @pytest.mark.parametrize("bad", [0, -1, -100])
+    def test_invalid_max_attempts_raises_immediately(bad):
+        result = run("5\n", type=int, max_attempts=bad)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:63: AssertionError
+_______________ test_invalid_max_attempts_raises_immediately[-1] _______________
+
+bad = -1
+
+    @pytest.mark.parametrize("bad", [0, -1, -100])
+    def test_invalid_max_attempts_raises_immediately(bad):
+        result = run("5\n", type=int, max_attempts=bad)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:63: AssertionError
+______________ test_invalid_max_attempts_raises_immediately[-100] ______________
+
+bad = -100
+
+    @pytest.mark.parametrize("bad", [0, -1, -100])
+    def test_invalid_max_attempts_raises_immediately(bad):
+        result = run("5\n", type=int, max_attempts=bad)
+>       assert isinstance(result.exception, ValueError)
+E       assert False
+E        +  where False = isinstance(TypeError("prompt() got an unexpected keyword argument 'max_attempts'"), ValueError)
+E        +    where TypeError("prompt() got an unexpected keyword argument 'max_attempts'") = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exception
+
+tests/test_feature_prompt_max_attempts.py:63: AssertionError
+_______________________ test_empty_answers_do_not_count ________________________
+
+    def test_empty_answers_do_not_count():
+        result = run("\n\n\nx\n5\n", type=int, max_attempts=2)
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:70: AssertionError
+______________ test_default_used_for_empty_input_is_not_a_failure ______________
+
+    def test_default_used_for_empty_input_is_not_a_failure():
+        result = run("\n", default=7, type=int, max_attempts=1)
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:77: AssertionError
+______________________ test_confirmation_mismatch_counts _______________________
+
+    def test_confirmation_mismatch_counts():
+        result = run("a\nb\nc\nd\ne\ne\n", confirmation_prompt=True, max_attempts=2)
+        assert result.exit_code == 1
+>       assert "Aborted!" in result.output
+E       assert 'Aborted!' in ''
+E        +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_feature_prompt_max_attempts.py:84: AssertionError
+____________________ test_confirmation_success_within_limit ____________________
+
+    def test_confirmation_success_within_limit():
+        result = run("a\nb\nc\nc\n", confirmation_prompt=True, max_attempts=2)
+>       assert result.exit_code == 0, result.output
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:90: AssertionError
+_______________ test_mixed_invalid_and_mismatch_share_one_budget _______________
+
+    def test_mixed_invalid_and_mismatch_share_one_budget():
+        result = run("x\n1\n2\n3\n3\n", type=int, confirmation_prompt=True, max_attempts=2)
+        assert result.exit_code == 1
+>       assert result.output.count("Error:") == 2
+E       assert 0 == 2
+E        +  where 0 = <built-in method count of str object at 0xb3c3f0>('Error:')
+E        +    where <built-in method count of str object at 0xb3c3f0> = ''.count
+E        +      where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.output
+
+tests/test_feature_prompt_max_attempts.py:98: AssertionError
+________________________ test_hidden_input_still_masked ________________________
+
+    def test_hidden_input_still_masked():
+        result = run("abc\nabc2\n", type=int, hide_input=True, max_attempts=1)
+>       assert aborted(result)
+E       assert False
+E        +  where False = aborted(<Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>)
+
+tests/test_feature_prompt_max_attempts.py:105: AssertionError
+_______________________________ test_choice_type _______________________________
+
+    def test_choice_type():
+        result = run("x\ny\nred\n", type=click.Choice(["red", "blue"]), max_attempts=3)
+>       assert result.exit_code == 0 and "RESULT='red'" in result.output
+E       assert (1 == 0)
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature_prompt_max_attempts.py:111: AssertionError
+______________________ test_docstring_mentions_parameter _______________________
+
+    def test_docstring_mentions_parameter():
+>       assert "max_attempts" in click.prompt.__doc__
+E       AssertionError: assert 'max_attempts' in 'Prompts a user for input.  This is a convenience function that can\n    be used to prompt a user for input later.\n\n...Added unicode support for cmd.exe on Windows.\n\n    .. versionadded:: 4.0\n        Added the `err` parameter.\n\n    '
+E        +  where 'Prompts a user for input.  This is a convenience function that can\n    be used to prompt a user for input later.\n\n...Added unicode support for cmd.exe on Windows.\n\n    .. versionadded:: 4.0\n        Added the `err` parameter.\n\n    ' = <function prompt at 0x7f1bdd9880e0>.__doc__
+E        +    where <function prompt at 0x7f1bdd9880e0> = click.prompt
+
+tests/test_feature_prompt_max_attempts.py:117: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_prompt_max_attempts.py::test_valid_before_limit_returns
+FAILED tests/test_feature_prompt_max_attempts.py::test_valid_on_last_attempt_returns
+FAILED tests/test_feature_prompt_max_attempts.py::test_abort_after_max_failures
+FAILED tests/test_feature_prompt_max_attempts.py::test_does_not_prompt_again_after_abort
+FAILED tests/test_feature_prompt_max_attempts.py::test_max_attempts_one - ass...
+FAILED tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts_raises_immediately[0]
+FAILED tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts_raises_immediately[-1]
+FAILED tests/test_feature_prompt_max_attempts.py::test_invalid_max_attempts_raises_immediately[-100]
+FAILED tests/test_feature_prompt_max_attempts.py::test_empty_answers_do_not_count
+FAILED tests/test_feature_prompt_max_attempts.py::test_default_used_for_empty_input_is_not_a_failure
+FAILED tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts
+FAILED tests/test_feature_prompt_max_attempts.py::test_confirmation_success_within_limit
+FAILED tests/test_feature_prompt_max_attempts.py::test_mixed_invalid_and_mismatch_share_one_budget
+FAILED tests/test_feature_prompt_max_attempts.py::test_hidden_input_still_masked
+FAILED tests/test_feature_prompt_max_attempts.py::test_choice_type - assert (...
+FAILED tests/test_feature_prompt_max_attempts.py::test_docstring_mentions_parameter
+16 failed, 1 passed in 0.06s

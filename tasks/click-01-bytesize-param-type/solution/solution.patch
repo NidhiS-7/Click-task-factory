@@ -1,0 +1,130 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..61dd18a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -885,6 +886,105 @@ class BoolParamType(ParamType[bool]):
+         return "BOOL"
+ 
+ 
++class ByteSizeInfoDict(ParamTypeInfoDict):
++    min: int | None
++    max: int | None
++
++
++class ByteSize(ParamType[int]):
++    """Converts a human readable size such as ``"10KB"`` or ``"1.5 MiB"`` to an
++    integer number of bytes.
++
++    Decimal units (``KB``, ``MB``, ``GB``, ``TB``) are powers of 1000, binary units
++    (``KiB``, ``MiB``, ``GiB``, ``TiB``) are powers of 1024. Units are case
++    insensitive and a missing unit means bytes. The result must be a whole number of
++    bytes.
++
++    :param min: Minimum allowed size in bytes (inclusive).
++    :param max: Maximum allowed size in bytes (inclusive).
++    """
++
++    name = "bytesize"
++
++    _UNITS: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "kb": 1000,
++        "mb": 1000**2,
++        "gb": 1000**3,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++    _PATTERN: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"(\d+)(?:\.(\d+))?\s*([a-z]*)", re.IGNORECASE
++    )
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> ByteSizeInfoDict:  # type: ignore[override]
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)  # type: ignore[typeddict-unknown-key]
++        return t.cast("ByteSizeInfoDict", info_dict)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            size = value
++            if size < 0:
++                self.fail(
++                    _("{value!r} is not a valid byte size.").format(value=value),
++                    param,
++                    ctx,
++                )
++        else:
++            text = str(value).strip()
++            match = self._PATTERN.fullmatch(text)
++            multiplier = self._UNITS.get(match.group(3).lower()) if match else None
++
++            if match is None or multiplier is None:
++                self.fail(
++                    _("{value!r} is not a valid byte size.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            # Exact integer arithmetic: "1.5KB" is 15 * 1000 / 10 bytes.
++            fraction = match.group(2) or ""
++            numerator = int(match.group(1) + fraction) * multiplier
++            denominator = 10 ** len(fraction)
++
++            if numerator % denominator:
++                self.fail(
++                    _("{value!r} is not a whole number of bytes.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            size = numerator // denominator
++
++        if (self.min is not None and size < self.min) or (
++            self.max is not None and size > self.max
++        ):
++            self.fail(
++                _("{value!r} is out of range ({size} bytes).").format(
++                    value=value, size=size
++                ),
++                param,
++                ctx,
++            )
++
++        return size
++
++    def __repr__(self) -> str:
++        return "ByteSize()"
++
++
+ class UUIDParameterType(ParamType[uuid.UUID]):
+     name = "uuid"
+ 

@@ -1,0 +1,16 @@
+{
+  "reward": 0.875,
+  "fail_to_pass": {
+    "passed": 14,
+    "total": 16,
+    "failing": [
+      "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts",
+      "tests/test_feature_prompt_max_attempts.py::test_mixed_invalid_and_mismatch_share_one_budget"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2411,
+    "total": 2411,
+    "regressions": []
+  }
+}

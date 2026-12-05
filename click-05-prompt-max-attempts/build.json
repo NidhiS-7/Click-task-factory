@@ -1,0 +1,15 @@
+{
+  "task_id": "click-05-prompt-max-attempts",
+  "slug": "prompt-max-attempts",
+  "warnings": [],
+  "task_dir": "/home/claude/ctf/output/tasks/click-05-prompt-max-attempts",
+  "files_touched": [
+    "src/click/termui.py"
+  ],
+  "patch_lines": 80,
+  "fail_to_pass": 16,
+  "pass_to_pass": 2411,
+  "guard_tests": [
+    "tests/test_feature_prompt_max_attempts.py::test_default_is_unlimited"
+  ]
+}
