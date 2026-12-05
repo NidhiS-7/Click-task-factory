@@ -1,0 +1,17 @@
+[19:37:07] stage 1/4  repository: https://github.com/pallets/click.git @ 8.5.1
+[19:37:07]            base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[19:37:22]            baseline: 2410 stable passing, 24 failing (excluded), 0 flaky (excluded)
+[19:37:22] stage 2/4  building 5 task package(s)
+[19:37:29]            built click-01-bytesize-param-type  f2p=49 patch=130 lines
+[19:37:36]            built click-02-group-command-aliases  f2p=18 patch=125 lines
+[19:37:44]            built click-03-option-conflicts-with  f2p=18 patch=84 lines
+[19:37:50]            built click-04-format-table-helper  f2p=19 patch=99 lines
+[19:37:56]            built click-05-prompt-max-attempts  f2p=16 patch=80 lines
+[19:37:56] stage 3/4  validation matrix (nop/oracle/mutation); harbor-in-docker: skipped - docker binary not found
+[19:38:51]            click-01-bytesize-param-type: nop=0.0 oracle=1.0 mutants killed 6/6  -> PASS
+[19:39:35]            click-02-group-command-aliases: nop=0.0 oracle=1.0 mutants killed 5/5  -> PASS
+[19:40:25]            click-03-option-conflicts-with: nop=0.0 oracle=1.0 mutants killed 6/6  -> PASS
+[19:41:22]            click-04-format-table-helper: nop=0.0 oracle=1.0 mutants killed 7/7  -> PASS
+[19:42:04]            click-05-prompt-max-attempts: nop=0.0 oracle=1.0 mutants killed 5/5  -> PASS
+[19:42:04] stage 4/4  report
+[19:42:04] done. all_valid=True  see /home/claude/ctf/output/validation/SUMMARY.md

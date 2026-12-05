@@ -1,0 +1,33 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "ref": "8.5.1",
+  "total": 2459,
+  "stable_passing": 2410,
+  "failing_at_baseline_excluded_from_pass_to_pass": [
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]",
+    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
+  ],
+  "flaky_excluded": []
+}
