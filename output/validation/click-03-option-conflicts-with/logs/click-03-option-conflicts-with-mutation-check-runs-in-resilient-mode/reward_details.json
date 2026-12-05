@@ -1,0 +1,15 @@
+{
+  "reward": 0.9444444444444444,
+  "fail_to_pass": {
+    "passed": 17,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_option_conflicts.py::test_resilient_parsing_skips_check"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

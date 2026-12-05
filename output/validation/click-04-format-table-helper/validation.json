@@ -1,0 +1,57 @@
+{
+  "task_id": "click-04-format-table-helper",
+  "static": {
+    "problems": [],
+    "harbor_task_loads": true,
+    "harbor_lint": [
+      "output/tasks/click-04-format-table-helper/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "ok": true
+  },
+  "nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "regressions": 0,
+    "pass": true
+  },
+  "oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "pass": true
+  },
+  "mutation": {
+    "total": 7,
+    "killed": 7,
+    "mutants": {
+      "ignores-padding-argument": {
+        "reward": 0.8421052631578947,
+        "killed": true
+      },
+      "no-rstrip": {
+        "reward": 0.7368421052631579,
+        "killed": true
+      },
+      "none-rendered-as-None": {
+        "reward": 0.9473684210526315,
+        "killed": true
+      },
+      "len-instead-of-term_len": {
+        "reward": 0.9473684210526315,
+        "killed": true
+      },
+      "center-bigger-half-left": {
+        "reward": 0.8947368421052632,
+        "killed": true
+      },
+      "rule-ignores-padding": {
+        "reward": 0.9473684210526315,
+        "killed": true
+      },
+      "negative-padding-accepted": {
+        "reward": 0.9473684210526315,
+        "killed": true
+      }
+    }
+  },
+  "ok": true
+}

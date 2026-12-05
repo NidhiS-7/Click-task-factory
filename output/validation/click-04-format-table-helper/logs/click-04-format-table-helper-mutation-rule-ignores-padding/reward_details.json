@@ -1,0 +1,15 @@
+{
+  "reward": 0.9473684210526315,
+  "fail_to_pass": {
+    "passed": 18,
+    "total": 19,
+    "failing": [
+      "tests/test_feature_format_table.py::test_headers_follow_alignment_and_rule_uses_padding"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

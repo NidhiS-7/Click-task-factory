@@ -1,0 +1,20 @@
+{
+  "reward": 0.6666666666666666,
+  "fail_to_pass": {
+    "passed": 12,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_option_conflicts.py::test_default_map_does_not_conflict",
+      "tests/test_feature_option_conflicts.py::test_defaults_do_not_conflict",
+      "tests/test_feature_option_conflicts.py::test_environment_does_not_conflict",
+      "tests/test_feature_option_conflicts.py::test_group_level_options",
+      "tests/test_feature_option_conflicts.py::test_single_or_no_option_is_fine[args1]",
+      "tests/test_feature_option_conflicts.py::test_subcommand_options_and_underscore_names"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "reward": 0.9444444444444444,
+  "fail_to_pass": {
+    "passed": 17,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_option_conflicts.py::test_message_uses_first_declared_name"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

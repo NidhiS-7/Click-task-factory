@@ -1,0 +1,33 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "passed": 0,
+    "total": 19,
+    "failing": [
+      "tests/test_feature_format_table.py::test_ansi_styles_do_not_count_towards_width",
+      "tests/test_feature_format_table.py::test_center_align_even_and_odd_padding",
+      "tests/test_feature_format_table.py::test_does_not_print",
+      "tests/test_feature_format_table.py::test_empty_cases",
+      "tests/test_feature_format_table.py::test_example_from_spec",
+      "tests/test_feature_format_table.py::test_exported_and_pure",
+      "tests/test_feature_format_table.py::test_generator_input",
+      "tests/test_feature_format_table.py::test_headers_follow_alignment_and_rule_uses_padding",
+      "tests/test_feature_format_table.py::test_invalid_arguments[kwargs0]",
+      "tests/test_feature_format_table.py::test_invalid_arguments[kwargs1]",
+      "tests/test_feature_format_table.py::test_invalid_arguments[kwargs2]",
+      "tests/test_feature_format_table.py::test_invalid_arguments[kwargs3]",
+      "tests/test_feature_format_table.py::test_invalid_arguments[kwargs4]",
+      "tests/test_feature_format_table.py::test_no_trailing_newline_or_trailing_spaces",
+      "tests/test_feature_format_table.py::test_none_and_non_string_cells",
+      "tests/test_feature_format_table.py::test_padding_zero_and_large",
+      "tests/test_feature_format_table.py::test_per_column_alignment",
+      "tests/test_feature_format_table.py::test_ragged_rows",
+      "tests/test_feature_format_table.py::test_right_align"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

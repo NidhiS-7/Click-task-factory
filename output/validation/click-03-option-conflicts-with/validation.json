@@ -1,0 +1,53 @@
+{
+  "task_id": "click-03-option-conflicts-with",
+  "static": {
+    "problems": [],
+    "harbor_task_loads": true,
+    "harbor_lint": [
+      "output/tasks/click-03-option-conflicts-with/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "ok": true
+  },
+  "nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "regressions": 0,
+    "pass": true
+  },
+  "oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "pass": true
+  },
+  "mutation": {
+    "total": 6,
+    "killed": 6,
+    "mutants": {
+      "defaults-count-as-conflicts": {
+        "reward": 0.6666666666666666,
+        "killed": true
+      },
+      "wrong-name-in-message": {
+        "reward": 0.9444444444444444,
+        "killed": true
+      },
+      "no-self-conflict-check": {
+        "reward": 0.9444444444444444,
+        "killed": true
+      },
+      "declaring-side-default-counts": {
+        "reward": 0.8888888888888888,
+        "killed": true
+      },
+      "check-runs-in-resilient-mode": {
+        "reward": 0.9444444444444444,
+        "killed": true
+      },
+      "unknown-name-silently-ignored": {
+        "reward": 0.9444444444444444,
+        "killed": true
+      }
+    }
+  },
+  "ok": true
+}

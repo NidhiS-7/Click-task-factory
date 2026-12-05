@@ -1,0 +1,16 @@
+{
+  "reward": 0.8888888888888888,
+  "fail_to_pass": {
+    "passed": 16,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_option_conflicts.py::test_environment_does_not_conflict",
+      "tests/test_feature_option_conflicts.py::test_single_or_no_option_is_fine[args2]"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}

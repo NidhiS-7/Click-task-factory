@@ -1,0 +1,13 @@
+{
+  "task_id": "click-03-option-conflicts-with",
+  "slug": "option-conflicts-with",
+  "warnings": [],
+  "task_dir": "/home/claude/ctf/output/tasks/click-03-option-conflicts-with",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "patch_lines": 84,
+  "fail_to_pass": 18,
+  "pass_to_pass": 2410,
+  "guard_tests": []
+}
