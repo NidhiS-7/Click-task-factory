@@ -1,0 +1,14 @@
+{
+  "task_id": "click-04-format-table-helper",
+  "slug": "format-table-helper",
+  "warnings": [],
+  "task_dir": "/home/claude/ctf/output/tasks/click-04-format-table-helper",
+  "files_touched": [
+    "src/click/__init__.py",
+    "src/click/formatting.py"
+  ],
+  "patch_lines": 99,
+  "fail_to_pass": 19,
+  "pass_to_pass": 2410,
+  "guard_tests": []
+}

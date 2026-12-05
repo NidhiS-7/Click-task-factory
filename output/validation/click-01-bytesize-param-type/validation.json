@@ -1,0 +1,53 @@
+{
+  "task_id": "click-01-bytesize-param-type",
+  "static": {
+    "problems": [],
+    "harbor_task_loads": true,
+    "harbor_lint": [
+      "output/tasks/click-01-bytesize-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "ok": true
+  },
+  "nop": {
+    "reward": 0.0,
+    "expected": 0.0,
+    "regressions": 0,
+    "pass": true
+  },
+  "oracle": {
+    "reward": 1.0,
+    "expected": 1.0,
+    "pass": true
+  },
+  "mutation": {
+    "total": 6,
+    "killed": 6,
+    "mutants": {
+      "decimal-kb-uses-1024": {
+        "reward": 0.8571428571428571,
+        "killed": true
+      },
+      "accept-fractional-bytes": {
+        "reward": 0.9183673469387755,
+        "killed": true
+      },
+      "case-sensitive-units": {
+        "reward": 0.5306122448979592,
+        "killed": true
+      },
+      "min-bound-exclusive": {
+        "reward": 0.9795918367346939,
+        "killed": true
+      },
+      "fraction-digits-ignored": {
+        "reward": 0.8367346938775511,
+        "killed": true
+      },
+      "negative-int-accepted": {
+        "reward": 0.9795918367346939,
+        "killed": true
+      }
+    }
+  },
+  "ok": true
+}

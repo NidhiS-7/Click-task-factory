@@ -1,0 +1,17 @@
+{
+  "reward": 0.8333333333333334,
+  "fail_to_pass": {
+    "passed": 15,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_group_aliases.py::test_all_names_invoke[l]",
+      "tests/test_feature_group_aliases.py::test_all_names_invoke[ls]",
+      "tests/test_feature_group_aliases.py::test_usage_line_uses_canonical_name"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2411,
+    "total": 2411,
+    "regressions": []
+  }
+}

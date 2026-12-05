@@ -1,0 +1,310 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "ref": "8.5.1",
+  "tasks_built": 5,
+  "rejected": {},
+  "validation": [
+    {
+      "task_id": "click-01-bytesize-param-type",
+      "static": {
+        "problems": [],
+        "harbor_task_loads": true,
+        "harbor_lint": [
+          "output/tasks/click-01-bytesize-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "ok": true
+      },
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "regressions": 0,
+        "pass": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "pass": true
+      },
+      "mutation": {
+        "total": 6,
+        "killed": 6,
+        "mutants": {
+          "decimal-kb-uses-1024": {
+            "reward": 0.8571428571428571,
+            "killed": true
+          },
+          "accept-fractional-bytes": {
+            "reward": 0.9183673469387755,
+            "killed": true
+          },
+          "case-sensitive-units": {
+            "reward": 0.5306122448979592,
+            "killed": true
+          },
+          "min-bound-exclusive": {
+            "reward": 0.9795918367346939,
+            "killed": true
+          },
+          "fraction-digits-ignored": {
+            "reward": 0.8367346938775511,
+            "killed": true
+          },
+          "negative-int-accepted": {
+            "reward": 0.9795918367346939,
+            "killed": true
+          }
+        }
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-02-group-command-aliases",
+      "static": {
+        "problems": [],
+        "harbor_task_loads": true,
+        "harbor_lint": [
+          "output/tasks/click-02-group-command-aliases/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "ok": true
+      },
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "regressions": 0,
+        "pass": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "pass": true
+      },
+      "mutation": {
+        "total": 5,
+        "killed": 5,
+        "mutants": {
+          "canonical-name-not-used": {
+            "reward": 0.8333333333333334,
+            "killed": true
+          },
+          "no-conflict-check-with-existing-commands": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          },
+          "help-omits-aliases": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          },
+          "mutate-before-validating": {
+            "reward": 0.7777777777777778,
+            "killed": true
+          },
+          "aliases-leak-into-list-commands": {
+            "reward": 0.8888888888888888,
+            "killed": true
+          }
+        }
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-03-option-conflicts-with",
+      "static": {
+        "problems": [],
+        "harbor_task_loads": true,
+        "harbor_lint": [
+          "output/tasks/click-03-option-conflicts-with/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "ok": true
+      },
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "regressions": 0,
+        "pass": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "pass": true
+      },
+      "mutation": {
+        "total": 6,
+        "killed": 6,
+        "mutants": {
+          "defaults-count-as-conflicts": {
+            "reward": 0.6666666666666666,
+            "killed": true
+          },
+          "wrong-name-in-message": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          },
+          "no-self-conflict-check": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          },
+          "declaring-side-default-counts": {
+            "reward": 0.8888888888888888,
+            "killed": true
+          },
+          "check-runs-in-resilient-mode": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          },
+          "unknown-name-silently-ignored": {
+            "reward": 0.9444444444444444,
+            "killed": true
+          }
+        }
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-04-format-table-helper",
+      "static": {
+        "problems": [],
+        "harbor_task_loads": true,
+        "harbor_lint": [
+          "output/tasks/click-04-format-table-helper/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "ok": true
+      },
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "regressions": 0,
+        "pass": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "pass": true
+      },
+      "mutation": {
+        "total": 7,
+        "killed": 7,
+        "mutants": {
+          "ignores-padding-argument": {
+            "reward": 0.8421052631578947,
+            "killed": true
+          },
+          "no-rstrip": {
+            "reward": 0.7368421052631579,
+            "killed": true
+          },
+          "none-rendered-as-None": {
+            "reward": 0.9473684210526315,
+            "killed": true
+          },
+          "len-instead-of-term_len": {
+            "reward": 0.9473684210526315,
+            "killed": true
+          },
+          "center-bigger-half-left": {
+            "reward": 0.8947368421052632,
+            "killed": true
+          },
+          "rule-ignores-padding": {
+            "reward": 0.9473684210526315,
+            "killed": true
+          },
+          "negative-padding-accepted": {
+            "reward": 0.9473684210526315,
+            "killed": true
+          }
+        }
+      },
+      "ok": true
+    },
+    {
+      "task_id": "click-05-prompt-max-attempts",
+      "static": {
+        "problems": [],
+        "harbor_task_loads": true,
+        "harbor_lint": [
+          "output/tasks/click-05-prompt-max-attempts/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+        ],
+        "ok": true
+      },
+      "nop": {
+        "reward": 0.0,
+        "expected": 0.0,
+        "regressions": 0,
+        "pass": true
+      },
+      "oracle": {
+        "reward": 1.0,
+        "expected": 1.0,
+        "pass": true
+      },
+      "mutation": {
+        "total": 5,
+        "killed": 5,
+        "mutants": {
+          "off-by-one-allows-extra-attempt": {
+            "reward": 0.8125,
+            "killed": true
+          },
+          "mismatch-not-counted": {
+            "reward": 0.875,
+            "killed": true
+          },
+          "zero-allowed": {
+            "reward": 0.9375,
+            "killed": true
+          },
+          "empty-input-counts": {
+            "reward": 0.9375,
+            "killed": true
+          },
+          "invalid-value-not-counted": {
+            "reward": 0.75,
+            "killed": true
+          }
+        }
+      },
+      "ok": true
+    }
+  ],
+  "diversity": {
+    "instruction_jaccard": {
+      "bytesize-param-type x group-command-aliases": 0.147,
+      "bytesize-param-type x option-conflicts-with": 0.124,
+      "bytesize-param-type x format-table-helper": 0.13,
+      "bytesize-param-type x prompt-max-attempts": 0.184,
+      "group-command-aliases x option-conflicts-with": 0.156,
+      "group-command-aliases x format-table-helper": 0.146,
+      "group-command-aliases x prompt-max-attempts": 0.144,
+      "option-conflicts-with x format-table-helper": 0.08,
+      "option-conflicts-with x prompt-max-attempts": 0.13,
+      "format-table-helper x prompt-max-attempts": 0.115
+    },
+    "categories": [
+      "command-dispatch",
+      "interactive-input",
+      "option-validation",
+      "output-formatting",
+      "parameter-types"
+    ],
+    "files_touched": {
+      "bytesize-param-type": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "group-command-aliases": [
+        "src/click/core.py"
+      ],
+      "option-conflicts-with": [
+        "src/click/core.py"
+      ],
+      "format-table-helper": [
+        "src/click/__init__.py",
+        "src/click/formatting.py"
+      ],
+      "prompt-max-attempts": [
+        "src/click/termui.py"
+      ]
+    }
+  },
+  "all_valid": true
+}

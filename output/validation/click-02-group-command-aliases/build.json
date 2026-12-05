@@ -1,0 +1,15 @@
+{
+  "task_id": "click-02-group-command-aliases",
+  "slug": "group-command-aliases",
+  "warnings": [],
+  "task_dir": "/home/claude/ctf/output/tasks/click-02-group-command-aliases",
+  "files_touched": [
+    "src/click/core.py"
+  ],
+  "patch_lines": 125,
+  "fail_to_pass": 18,
+  "pass_to_pass": 2411,
+  "guard_tests": [
+    "tests/test_feature_group_aliases.py::test_group_without_aliases_unchanged"
+  ]
+}

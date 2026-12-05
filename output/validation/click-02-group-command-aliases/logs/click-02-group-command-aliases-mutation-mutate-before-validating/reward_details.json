@@ -1,0 +1,18 @@
+{
+  "reward": 0.7777777777777778,
+  "fail_to_pass": {
+    "passed": 14,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases0-run]",
+      "tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases1-other]",
+      "tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases2-o]",
+      "tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases3-z]"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2411,
+    "total": 2411,
+    "regressions": []
+  }
+}

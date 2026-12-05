@@ -1,0 +1,718 @@
+FFFFFFFFFFFFFFFFFF.                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_all_names_invoke[list] __________________________
+
+name = 'list'
+
+    @pytest.mark.parametrize("name", ["list", "ls", "l"])
+    def test_all_names_invoke(name):
+>       cli, seen = named_group()
+                    ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46ad40>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+__________________________ test_all_names_invoke[ls] ___________________________
+
+name = 'ls'
+
+    @pytest.mark.parametrize("name", ["list", "ls", "l"])
+    def test_all_names_invoke(name):
+>       cli, seen = named_group()
+                    ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46a2a0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+___________________________ test_all_names_invoke[l] ___________________________
+
+name = 'l'
+
+    @pytest.mark.parametrize("name", ["list", "ls", "l"])
+    def test_all_names_invoke(name):
+>       cli, seen = named_group()
+                    ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46b920>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+_______________________ test_aliases_mapping_and_lookup ________________________
+
+    def test_aliases_mapping_and_lookup():
+>       cli, _ = named_group()
+                 ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46bba0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______________________ test_group_starts_without_aliases _______________________
+
+    def test_group_starts_without_aliases():
+>       assert click.Group("x").aliases == {}
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'aliases'
+
+tests/test_feature_group_aliases.py:50: AttributeError
+_____________________ test_usage_line_uses_canonical_name ______________________
+
+    def test_usage_line_uses_canonical_name():
+>       cli, _ = named_group()
+                 ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46afc0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______________________ test_help_lists_aliases_in_one_row ______________________
+
+    def test_help_lists_aliases_in_one_row():
+>       cli, _ = named_group()
+                 ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d46ad40>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+___________________ test_hidden_command_aliases_stay_hidden ____________________
+
+    def test_hidden_command_aliases_stay_hidden():
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(hidden=True, aliases=["sec"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_hidden_command_aliases_stay_hidden.<locals>.secret at 0x7f957d46b6a0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______________________ test_unknown_command_still_errors _______________________
+
+    def test_unknown_command_still_errors():
+>       cli, _ = named_group()
+                 ^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_group_aliases.py:14: in named_group
+    @cli.command(name="list", aliases=["ls", "l"], help="List things.")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function named_group.<locals>.list_cmd at 0x7f957d20c220>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+___________________ test_group_decorator_aliases_and_nesting ___________________
+
+    def test_group_decorator_aliases_and_nesting():
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.group(name="config", aliases=["cfg"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1905: in decorator
+    cmd: Group = group(*args, **kwargs)(f)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7f957d39f6e0>
+name = 'config', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function test_group_decorator_aliases_and_nesting.<locals>.config at 0x7f957d46ad40>, 'params': [], 'aliases': ['cfg'], 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+_______________________________ test_chain_mode ________________________________
+
+    def test_chain_mode():
+        @click.group(chain=True)
+        def cli():
+            pass
+    
+>       @cli.command(name="build", aliases=["b"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_chain_mode.<locals>.build_cmd at 0x7f957d469760>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______________________ test_add_command_aliases_argument _______________________
+
+    def test_add_command_aliases_argument():
+        cli = click.Group("cli")
+        cmd = click.Command("run", callback=lambda: click.echo("ran"))
+>       cli.add_command(cmd, aliases=("r",))
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:134: TypeError
+_______________ test_aliases_does_not_reach_command_constructor ________________
+
+    def test_aliases_does_not_reach_command_constructor():
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.command(aliases=["x"], short_help="hi")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_group_aliases.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_aliases_does_not_reach_command_constructor.<locals>.cmd at 0x7f957d46a840>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+______________ test_conflicts_raise_before_mutating[aliases0-run] ______________
+
+aliases = ['run'], bad = 'run'
+
+    @pytest.mark.parametrize(
+        ("aliases", "bad"),
+        [
+            (["run"], "run"),        # same as own name
+            (["other"], "other"),    # existing command
+            (["o"], "o"),            # existing alias
+            (["z", "z"], "z"),       # repeated in same call
+        ],
+    )
+    def test_conflicts_raise_before_mutating(aliases, bad):
+        cli = click.Group("cli")
+>       cli.add_command(click.Command("other"), aliases=["o"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:163: TypeError
+_____________ test_conflicts_raise_before_mutating[aliases1-other] _____________
+
+aliases = ['other'], bad = 'other'
+
+    @pytest.mark.parametrize(
+        ("aliases", "bad"),
+        [
+            (["run"], "run"),        # same as own name
+            (["other"], "other"),    # existing command
+            (["o"], "o"),            # existing alias
+            (["z", "z"], "z"),       # repeated in same call
+        ],
+    )
+    def test_conflicts_raise_before_mutating(aliases, bad):
+        cli = click.Group("cli")
+>       cli.add_command(click.Command("other"), aliases=["o"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:163: TypeError
+_______________ test_conflicts_raise_before_mutating[aliases2-o] _______________
+
+aliases = ['o'], bad = 'o'
+
+    @pytest.mark.parametrize(
+        ("aliases", "bad"),
+        [
+            (["run"], "run"),        # same as own name
+            (["other"], "other"),    # existing command
+            (["o"], "o"),            # existing alias
+            (["z", "z"], "z"),       # repeated in same call
+        ],
+    )
+    def test_conflicts_raise_before_mutating(aliases, bad):
+        cli = click.Group("cli")
+>       cli.add_command(click.Command("other"), aliases=["o"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:163: TypeError
+_______________ test_conflicts_raise_before_mutating[aliases3-z] _______________
+
+aliases = ['z', 'z'], bad = 'z'
+
+    @pytest.mark.parametrize(
+        ("aliases", "bad"),
+        [
+            (["run"], "run"),        # same as own name
+            (["other"], "other"),    # existing command
+            (["o"], "o"),            # existing alias
+            (["z", "z"], "z"),       # repeated in same call
+        ],
+    )
+    def test_conflicts_raise_before_mutating(aliases, bad):
+        cli = click.Group("cli")
+>       cli.add_command(click.Command("other"), aliases=["o"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:163: TypeError
+___________________ test_command_name_conflicting_with_alias ___________________
+
+    def test_command_name_conflicting_with_alias():
+        cli = click.Group("cli")
+>       cli.add_command(click.Command("other"), aliases=["o"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_feature_group_aliases.py:173: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_aliases.py::test_all_names_invoke[list] - Typ...
+FAILED tests/test_feature_group_aliases.py::test_all_names_invoke[ls] - TypeE...
+FAILED tests/test_feature_group_aliases.py::test_all_names_invoke[l] - TypeEr...
+FAILED tests/test_feature_group_aliases.py::test_aliases_mapping_and_lookup
+FAILED tests/test_feature_group_aliases.py::test_group_starts_without_aliases
+FAILED tests/test_feature_group_aliases.py::test_usage_line_uses_canonical_name
+FAILED tests/test_feature_group_aliases.py::test_help_lists_aliases_in_one_row
+FAILED tests/test_feature_group_aliases.py::test_hidden_command_aliases_stay_hidden
+FAILED tests/test_feature_group_aliases.py::test_unknown_command_still_errors
+FAILED tests/test_feature_group_aliases.py::test_group_decorator_aliases_and_nesting
+FAILED tests/test_feature_group_aliases.py::test_chain_mode - TypeError: Comm...
+FAILED tests/test_feature_group_aliases.py::test_add_command_aliases_argument
+FAILED tests/test_feature_group_aliases.py::test_aliases_does_not_reach_command_constructor
+FAILED tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases0-run]
+FAILED tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases1-other]
+FAILED tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases2-o]
+FAILED tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases3-z]
+FAILED tests/test_feature_group_aliases.py::test_command_name_conflicting_with_alias
+18 failed, 1 passed in 0.48s

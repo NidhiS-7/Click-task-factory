@@ -1,0 +1,16 @@
+{
+  "reward": 0.8888888888888888,
+  "fail_to_pass": {
+    "passed": 16,
+    "total": 18,
+    "failing": [
+      "tests/test_feature_group_aliases.py::test_aliases_mapping_and_lookup",
+      "tests/test_feature_group_aliases.py::test_help_lists_aliases_in_one_row"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2411,
+    "total": 2411,
+    "regressions": []
+  }
+}

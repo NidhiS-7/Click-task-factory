@@ -1,0 +1,21 @@
+{
+"tests/test_feature_group_aliases.py::test_add_command_aliases_argument": "failed",
+"tests/test_feature_group_aliases.py::test_aliases_does_not_reach_command_constructor": "failed",
+"tests/test_feature_group_aliases.py::test_aliases_mapping_and_lookup": "failed",
+"tests/test_feature_group_aliases.py::test_all_names_invoke[l]": "failed",
+"tests/test_feature_group_aliases.py::test_all_names_invoke[list]": "failed",
+"tests/test_feature_group_aliases.py::test_all_names_invoke[ls]": "failed",
+"tests/test_feature_group_aliases.py::test_chain_mode": "failed",
+"tests/test_feature_group_aliases.py::test_command_name_conflicting_with_alias": "failed",
+"tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases0-run]": "failed",
+"tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases1-other]": "failed",
+"tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases2-o]": "failed",
+"tests/test_feature_group_aliases.py::test_conflicts_raise_before_mutating[aliases3-z]": "failed",
+"tests/test_feature_group_aliases.py::test_group_decorator_aliases_and_nesting": "failed",
+"tests/test_feature_group_aliases.py::test_group_starts_without_aliases": "failed",
+"tests/test_feature_group_aliases.py::test_group_without_aliases_unchanged": "passed",
+"tests/test_feature_group_aliases.py::test_help_lists_aliases_in_one_row": "failed",
+"tests/test_feature_group_aliases.py::test_hidden_command_aliases_stay_hidden": "failed",
+"tests/test_feature_group_aliases.py::test_unknown_command_still_errors": "failed",
+"tests/test_feature_group_aliases.py::test_usage_line_uses_canonical_name": "failed"
+}

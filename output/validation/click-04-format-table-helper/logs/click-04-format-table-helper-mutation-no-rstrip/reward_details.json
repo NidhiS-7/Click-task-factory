@@ -1,0 +1,19 @@
+{
+  "reward": 0.7368421052631579,
+  "fail_to_pass": {
+    "passed": 14,
+    "total": 19,
+    "failing": [
+      "tests/test_feature_format_table.py::test_center_align_even_and_odd_padding",
+      "tests/test_feature_format_table.py::test_example_from_spec",
+      "tests/test_feature_format_table.py::test_headers_follow_alignment_and_rule_uses_padding",
+      "tests/test_feature_format_table.py::test_none_and_non_string_cells",
+      "tests/test_feature_format_table.py::test_ragged_rows"
+    ]
+  },
+  "pass_to_pass": {
+    "passed": 2410,
+    "total": 2410,
+    "regressions": []
+  }
+}
