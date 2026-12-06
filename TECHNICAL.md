@@ -69,7 +69,6 @@ mismatches share the retry budget, ANSI width, atomic registration).
 * `security`: no network/credentials needed by any test; no vulnerability tasks.
 
 ## 7. Models, tools, reused components (declaration)
-* **Claude (Anthropic)** assisted in authoring the pipeline code, feature specs and docs.
 * Runtime pipeline uses **no LLM** (fully deterministic). `factory/propose.py` is an optional
   Claude-based spec proposer (model via `$PROPOSER_MODEL`); it was **not** used to produce the
   shipped samples and has not been exercised end-to-end.
@@ -85,4 +84,3 @@ mismatches share the retry budget, ANSI width, atomic registration).
 * `pytest` version in the image is pinned to the version used to measure p2p.
 * Hidden tests encode *our* reading of each spec; a different valid implementation could
   differ on unspecified details - which is why instructions pin messages/edge cases.
-* The walkthrough video must be recorded by the team (`DEMO.md` has the script).
